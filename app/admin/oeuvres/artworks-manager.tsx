@@ -38,7 +38,6 @@ export function ArtworksManager({ initialArtworks, artists }: ArtworksManagerPro
     aspectRatio: 1.0,
     descriptionFr: "",
     descriptionEn: "",
-    featuredInHero: false,
   });
 
   const artistMap = new Map(artists.map((a) => [a.id, a]));
@@ -58,8 +57,7 @@ export function ArtworksManager({ initialArtworks, artists }: ArtworksManagerPro
       aspectRatio: 1.0,
       descriptionFr: "",
       descriptionEn: "",
-      featuredInHero: false,
-    });
+      });
     setIsModalOpen(true);
   };
 
@@ -78,7 +76,6 @@ export function ArtworksManager({ initialArtworks, artists }: ArtworksManagerPro
       aspectRatio: artwork.aspectRatio || 1.0,
       descriptionFr: artwork.description?.fr || "",
       descriptionEn: artwork.description?.en || "",
-      featuredInHero: artwork.featuredInHero || false,
     });
     setIsModalOpen(true);
   };
@@ -142,7 +139,6 @@ export function ArtworksManager({ initialArtworks, artists }: ArtworksManagerPro
         image: formData.image,
         aspectRatio: formData.aspectRatio,
         description: { fr: formData.descriptionFr, en: formData.descriptionEn },
-        featuredInHero: formData.featuredInHero,
         slug: slugify(formData.titleFr) || "oeuvre",
       };
 
@@ -295,11 +291,6 @@ export function ArtworksManager({ initialArtworks, artists }: ArtworksManagerPro
                           <div className="font-newsreader italic font-bold text-white text-base">
                             {work.title.fr}
                           </div>
-                          {work.featuredInHero && (
-                            <span className="text-[10px] text-or uppercase tracking-wider">
-                              ★ En avant Hero
-                            </span>
-                          )}
                         </div>
                       </div>
                     </td>

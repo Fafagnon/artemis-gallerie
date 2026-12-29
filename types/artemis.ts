@@ -31,14 +31,15 @@ export interface Artwork {
   year: number;
   medium: LocalizedString;
   dimensions: string;
-  price: number; // in FCFA
+  // Dormant database columns: the site does not display or
+  // manage prices and sale statuses anymore.
+  price: number;
   status: ArtworkStatus;
   type: ArtworkType;
   image: string;
   detailImages?: string[];
   aspectRatio: number; // width / height
   description?: LocalizedString;
-  featuredInHero?: boolean;
   order?: number;
   createdAt?: string;
   updatedAt?: string;
