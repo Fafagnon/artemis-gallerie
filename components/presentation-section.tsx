@@ -5,12 +5,12 @@ import { useLanguage } from "@/context/language-context";
 
 /**
  * Two editorial sections after the hero, from Sam's model,
- * adapted to the site identity (Archivo, site margins, hero
- * dark brown instead of pure black):
+ * adapted to the site identity (Archivo, site margins, cream
+ * background of the visit section for the vision):
  * 1. "Qui sommes-nous ?" on white: story on the left, the
  *    gallery's belief set very large on the right, then the
  *    three activities as full-width rows.
- * 2. "Notre vision" on dark: vision statement on the left,
+ * 2. "Notre vision" on cream: vision statement on the left,
  *    disciplines stacked very large on the right.
  */
 export function PresentationSection() {
@@ -89,7 +89,7 @@ export function PresentationSection() {
       </section>
 
       {/* 2. Notre vision */}
-      <section id="vision" className="bg-[#1B0F08] px-[var(--m)] py-20 text-[#F0F0EE] md:py-32">
+      <section id="vision" className="bg-pl px-[var(--m)] py-20 text-tx md:py-32">
         <div className="mx-auto flex max-w-[1120px] flex-wrap items-end gap-x-24 gap-y-[72px]">
           <div className="flex-[1_1_440px]">
             <h2 className="mb-12 text-[22px] font-semibold">
@@ -100,7 +100,7 @@ export function PresentationSection() {
                 ? "La galerie se veut un lieu d’échange, de réflexion et de découverte."
                 : "The gallery is a place of exchange, reflection and discovery."}
             </p>
-            <p className="text-[17px] leading-[1.7] text-white/80">
+            <p className="text-[17px] leading-[1.7] text-tx/70">
               {fr
                 ? "Chaque exposition est pensée comme une expérience immersive où les disciplines se croisent. Nous accordons une place particulière aux pratiques contemporaines qui interrogent le monde, l’humain, la mémoire et les enjeux sociétaux actuels."
                 : "Each exhibition is conceived as an immersive experience where disciplines meet. We give a special place to contemporary practices that question the world, humanity, memory and today’s societal issues."}
@@ -111,7 +111,7 @@ export function PresentationSection() {
             className="flex-[1_1_440px] text-[clamp(36px,5vw,64px)] font-medium leading-[1.3] tracking-[-0.02em]"
           >
             {disciplines.map((discipline) => (
-              <li key={discipline} className="border-b border-white/25 last:border-b-0">
+              <li key={discipline} className="border-b border-tx/20 last:border-b-0">
                 {discipline}
               </li>
             ))}
