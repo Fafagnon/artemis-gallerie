@@ -1,8 +1,7 @@
 import { getArtworks, getArtists } from "@/lib/db";
 import Link from "next/link";
 import Image from "next/image";
-import { formatPrice } from "@/lib/utils";
-import { Palette, Users, CheckCircle, Clock, ShoppingBag, Plus, ArrowUpRight } from "lucide-react";
+import { Palette, Users, Plus, ArrowUpRight } from "lucide-react";
 
 export const revalidate = 0;
 
@@ -11,15 +10,6 @@ export default async function AdminDashboardPage() {
     getArtworks(),
     getArtists(),
   ]);
-
-  const availableCount = artworks.filter((w) => w.status === "disponible").length;
-  const reservedCount = artworks.filter((w) => w.status === "reserve").length;
-  const soldCount = artworks.filter((w) => w.status === "vendu").length;
-
-  const totalValue = artworks.reduce((acc, curr) => acc + (curr.price || 0), 0);
-  const availableValue = artworks
-    .filter((w) => w.status === "disponible")
-    .reduce((acc, curr) => acc + (curr.price || 0), 0);
 
   const artistMap = new Map(artists.map((a) => [a.id, a]));
 
@@ -32,7 +22,7 @@ export default async function AdminDashboardPage() {
             Tableau de bord
           </h1>
           <p className="text-zinc-400 text-sm mt-1">
-            Gestion du catalogue, des artistes et des ventes de la Galerie Artémis.
+            Gestion du catalogue et des artistes de la Galerie Artemis.
           </p>
         </div>
 
@@ -55,7 +45,7 @@ export default async function AdminDashboardPage() {
       </div>
 
       {/* Stats Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div className="p-6 rounded-lg bg-zinc-900 border border-zinc-800 flex flex-col justify-between">
           <div className="flex items-center justify-between text-zinc-400">
             <span className="text-xs uppercase font-semibold tracking-wider">Total Œuvres</span>
@@ -78,31 +68,6 @@ export default async function AdminDashboardPage() {
           </div>
         </div>
 
-        <div className="p-6 rounded-lg bg-zinc-900 border border-zinc-800 flex flex-col justify-between">
-          <div className="flex items-center justify-between text-zinc-400">
-            <span className="text-xs uppercase font-semibold tracking-wider">Disponibles</span>
-            <CheckCircle className="w-4 h-4 text-emerald-500" />
-          </div>
-          <div className="mt-4">
-            <div className="text-3xl font-extrabold text-emerald-400">{availableCount}</div>
-            <p className="text-xs text-zinc-500 mt-1">
-              Valeur : {formatPrice(availableValue)}
-            </p>
-          </div>
-        </div>
-
-        <div className="p-6 rounded-lg bg-zinc-900 border border-zinc-800 flex flex-col justify-between">
-          <div className="flex items-center justify-between text-zinc-400">
-            <span className="text-xs uppercase font-semibold tracking-wider">Réservées / Vendues</span>
-            <ShoppingBag className="w-4 h-4 text-amber-500" />
-          </div>
-          <div className="mt-4">
-            <div className="text-3xl font-extrabold text-white">
-              {reservedCount} <span className="text-sm font-normal text-zinc-400">rés.</span> / {soldCount} <span className="text-sm font-normal text-zinc-400">vend.</span>
-            </div>
-            <p className="text-xs text-zinc-500 mt-1">Total collec. : {formatPrice(totalValue)}</p>
-          </div>
-        </div>
       </div>
 
       {/* Artworks List Preview */}
@@ -157,23 +122,6 @@ export default async function AdminDashboardPage() {
                 </div>
 
                 <div className="flex items-center gap-6 shrink-0">
-                  <div className="text-right">
-                    <p className="text-sm font-bold text-white">
-                      {formatPrice(work.price)}
-                    </p>
-                    <span
-                      className={`inline-block text-[11px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded ${
-                        work.status === "disponible"
-                          ? "bg-emerald-950/70 text-emerald-400 border border-emerald-800"
-                          : work.status === "reserve"
-                          ? "bg-amber-950/70 text-amber-400 border border-amber-800"
-                          : "bg-zinc-800 text-zinc-400 border border-zinc-700"
-                      }`}
-                    >
-                      {work.status}
-                    </span>
-                  </div>
-
                   <Link
                     href={`/admin/oeuvres?edit=${work.id}`}
                     className="hidden sm:inline-flex px-3 py-1.5 bg-zinc-800 hover:bg-zinc-700 text-xs font-medium rounded transition-colors text-zinc-200"

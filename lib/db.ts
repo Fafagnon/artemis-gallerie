@@ -401,6 +401,10 @@ export async function createArtwork(
   );
   const newArtwork: Artwork = {
     ...data,
+    // Price and status columns stay in the database, dormant:
+    // the site does not manage them anymore.
+    price: data.price ?? 0,
+    status: data.status ?? "disponible",
     id,
     slug,
     createdAt: now,
@@ -472,8 +476,6 @@ export async function updateArtwork(
     if (data.medium?.fr !== undefined) payload.medium_fr = data.medium.fr;
     if (data.medium?.en !== undefined) payload.medium_en = data.medium.en;
     if (data.dimensions !== undefined) payload.dimensions = data.dimensions;
-    if (data.price !== undefined) payload.price = data.price;
-    if (data.status !== undefined) payload.status = data.status;
     if (data.type !== undefined) payload.type = data.type;
     if (data.image !== undefined) payload.image = data.image;
     if (data.detailImages !== undefined) payload.detail_images = data.detailImages;

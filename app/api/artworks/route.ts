@@ -7,15 +7,10 @@ import {
   DbOperationError,
 } from "@/lib/db";
 
-const STATUSES = ["disponible", "reserve", "vendu"];
 const TYPES = ["peinture", "dessin", "sculpture", "serigraphie", "varia"];
 
 function isNonEmptyString(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0;
-}
-
-function isValidPrice(value: unknown): value is number {
-  return typeof value === "number" && Number.isFinite(value) && value >= 0;
 }
 
 function isValidYear(value: unknown): value is number {
@@ -29,7 +24,8 @@ function isValidYear(value: unknown): value is number {
 /**
  * Validates an artwork payload. On creation every required field
  * must be present; on update only the fields that are present
- * are checked, so a status-only change stays valid.
+ * are checked. Prices and sale statuses are not managed by the
+ * site anymore; their database columns stay dormant.
  * Returns the first user-facing error message, or null.
  */
 function validateArtwork(body: any, partial: boolean): string | null {
@@ -43,18 +39,10 @@ function validateArtwork(body: any, partial: boolean): string | null {
       return "L'artiste est obligatoire.";
     }
   }
-  if (!partial || body.price !== undefined) {
-    if (!isValidPrice(body.price)) {
-      return "Le prix doit être un nombre positif.";
-    }
-  }
   if (!partial || body.year !== undefined) {
     if (!isValidYear(body.year)) {
       return "L'année est invalide.";
     }
-  }
-  if (body.status !== undefined && !STATUSES.includes(body.status)) {
-    return "Statut invalide.";
   }
   if (body.type !== undefined && !TYPES.includes(body.type)) {
     return "Type invalide.";
