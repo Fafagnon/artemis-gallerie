@@ -8,44 +8,13 @@ import { useLanguage } from "@/context/language-context";
  * adapted to the site identity (Archivo, site margins, cream
  * background of the visit section for the vision):
  * 1. "Qui sommes-nous ?" on white: story on the left, the
- *    gallery's belief set very large on the right, then the
- *    three activities as full-width rows.
+ *    gallery's belief set very large on the right.
  * 2. "Notre vision" on cream: vision statement on the left,
  *    disciplines stacked very large on the right.
  */
 export function PresentationSection() {
   const { lang } = useLanguage();
   const fr = lang === "fr";
-
-  const activities = fr
-    ? [
-        {
-          title: "Expositions temporaires",
-          text: "6 à 8 par an, avec des vernissages ouverts au public.",
-        },
-        {
-          title: "Représentation et promotion des artistes",
-          text: "Artistes émergents et confirmés, locaux et internationaux.",
-        },
-        {
-          title: "Ventes et accompagnement de collection",
-          text: "Conseils aux amateurs et collectionneurs privés ou institutionnels.",
-        },
-      ]
-    : [
-        {
-          title: "Temporary exhibitions",
-          text: "6 to 8 a year, with openings open to the public.",
-        },
-        {
-          title: "Artist representation and promotion",
-          text: "Emerging and established artists, local and international.",
-        },
-        {
-          title: "Sales and collection advisory",
-          text: "Guidance for private and institutional collectors and art lovers.",
-        },
-      ];
 
   const disciplines = fr
     ? ["Peinture", "Sculpture", "Performance", "Art numérique"]
@@ -72,18 +41,6 @@ export function PresentationSection() {
                 ? "Nous croyons en un art accessible, audacieux et engagé, et nous œuvrons pour tisser un lien vivant entre les œuvres, les artistes et le public."
                 : "We believe in art that is accessible, bold and engaged, and we work to weave a living bond between artworks, artists and the public."}
             </p>
-          </div>
-
-          <div className="mt-24 border-t border-tx">
-            {activities.map((activity) => (
-              <div
-                key={activity.title}
-                className="flex flex-wrap gap-x-24 gap-y-2 border-b border-tx/20 py-6"
-              >
-                <h3 className="flex-[1_1_320px] text-xl font-semibold">{activity.title}</h3>
-                <p className="flex-[2_1_480px] text-[17px] leading-[1.6]">{activity.text}</p>
-              </div>
-            ))}
           </div>
         </div>
       </section>

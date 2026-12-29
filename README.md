@@ -60,7 +60,7 @@ npm run typecheck   # vérification TypeScript
 |---|---|
 | `NEXT_PUBLIC_SUPABASE_URL` | URL du projet Supabase |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Clé publique (anon) du projet Supabase |
-| `ADMIN_PASSWORD` | Mot de passe du back-office. À définir impérativement en production : sans elle, un mot de passe par défaut du code est utilisé. |
+| `ADMIN_PASSWORD` | Mot de passe du back-office, obligatoire : sans elle, le back-office reste verrouillé, il n'y a aucun mot de passe par défaut dans le code. Une fois le mot de passe changé depuis le back-office, seul le nouveau mot de passe est accepté. |
 
 ## Structure du projet
 

@@ -78,20 +78,21 @@ export async function saveNewPassword(
 }
 
 /**
- * Validates the entered password against Supabase if configured, or falls back to env secret
+ * Validates the entered password. Once a password has been set from the
+ * back-office (stored hashed in Supabase), it is the only one accepted.
+ * Before that, the ADMIN_PASSWORD environment variable is required.
  */
 export async function verifyEnteredPassword(password: string): Promise<boolean> {
   if (!password || typeof password !== "string") return false;
 
-  // 1. Check Supabase first
+  // 1. A password set from the back-office is the only valid one
   const storedHash = await getStoredPasswordHash();
   if (storedHash) {
-    const isValid = await verifyPasswordAgainstHash(password, storedHash);
-    if (isValid) return true;
+    return verifyPasswordAgainstHash(password, storedHash);
   }
 
-  // 2. Fall back to environment variable or default secret
-  const defaultSecret = getAdminSecret();
-  return password.trim() === defaultSecret.trim();
+  // 2. Otherwise, the configured environment secret, never a default
+  const secret = getAdminSecret();
+  return secret !== "" && password.trim() === secret.trim();
 }
 
