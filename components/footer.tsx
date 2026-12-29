@@ -17,6 +17,9 @@ export function Footer() {
         <Link href="/" className="hover:text-tx transition-colors font-medium">
           {t("home")}
         </Link>
+        <Link href="/#galerie" className="hover:text-tx transition-colors font-medium">
+          {t("gallery")}
+        </Link>
         <Link href="/artistes" className="hover:text-tx transition-colors font-medium">
           {t("artists")}
         </Link>
