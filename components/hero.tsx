@@ -6,31 +6,46 @@ import { useLanguage } from "@/context/language-context";
 
 /**
  * Homepage hero: a single photo of the gallery building at
- * night, full screen. No artwork slideshow anymore: the hero
- * shows the place itself. The photo is a portrait, so on a
- * wide screen only a vertical band is visible; the position
- * below keeps the ground floor and the sculpture in frame.
+ * night. The original photo is almost square, so it cannot
+ * fill a wide screen without cropping half of it. Two files:
+ * - hero-galerie.jpg, the original photo, shown whole and
+ *   uncropped on phone (object-contain on the dark background);
+ * - hero-galerie-large.jpg, the same photo extended to 16:9
+ *   by mirroring its edges with a darkening fade, original
+ *   pixels untouched in the centre, shown full bleed on
+ *   desktop (object-cover).
  */
 export function Hero() {
   const { t } = useLanguage();
 
   return (
-    <section className="relative h-[100svh] bg-[#1B0F08] text-white overflow-clip">
-      {/* Gallery photo */}
-      <div className="relative h-full w-full overflow-hidden">
+    <section className="relative h-[82svh] md:h-[100svh] bg-[#1B0F08] text-white overflow-clip">
+      {/* Phone: original photo, whole and uncropped */}
+      <div className="relative h-full w-full md:hidden">
         <Image
           src="/hero-galerie.jpg"
           alt="La Galerie Artemis de nuit"
           fill
           priority
+          className="object-contain"
+          sizes="100vw"
+        />
+      </div>
+
+      {/* Desktop: 16:9 extended photo, full bleed */}
+      <div className="relative hidden h-full w-full md:block">
+        <Image
+          src="/hero-galerie-large.jpg"
+          alt="La Galerie Artemis de nuit"
+          fill
+          priority
           className="object-cover"
-          style={{ objectPosition: "50% 65%" }}
           sizes="100vw"
         />
       </div>
 
       {/* Gradient Overlay */}
-      <div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-black/50 via-black/20 to-black/70 z-20" />
+      <div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-black/30 via-transparent to-black/50 z-20" />
 
       {/* Ticker Marquee */}
       <div
