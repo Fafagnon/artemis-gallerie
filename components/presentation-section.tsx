@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { useLanguage } from "@/context/language-context";
 
 /**
@@ -35,6 +36,12 @@ export function PresentationSection() {
                   ? "La Galerie Artemis est un espace dédié à la création contemporaine africaine, situé au cœur de Lomé, dans le quartier de Forever. Fondée en 2024 par Diane HANVI, la galerie a pour mission de soutenir la scène artistique actuelle en offrant une plateforme dynamique pour les artistes émergents et confirmés, tant locaux qu’internationaux."
                   : "Artemis Galerie is a space dedicated to contemporary African creation, located in the heart of Lomé, in the Forever district. Founded in 2024 by Diane HANVI, the gallery’s mission is to support today’s art scene by offering a dynamic platform for emerging and established artists, both local and international."}
               </p>
+              <Link
+                href="/artistes"
+                className="mt-10 inline-block border border-tx px-6 py-3 text-sm font-medium transition-colors hover:bg-tx hover:text-wall"
+              >
+                {fr ? "Découvrir tous les artistes" : "Discover all artists"}
+              </Link>
             </div>
             <p className="flex-[2_1_480px] text-[clamp(28px,3.4vw,44px)] font-medium leading-[1.22] tracking-[-0.015em]">
               {fr
@@ -62,6 +69,12 @@ export function PresentationSection() {
                 ? "Chaque exposition est pensée comme une expérience immersive où les disciplines se croisent. Nous accordons une place particulière aux pratiques contemporaines qui interrogent le monde, l’humain, la mémoire et les enjeux sociétaux actuels."
                 : "Each exhibition is conceived as an immersive experience where disciplines meet. We give a special place to contemporary practices that question the world, humanity, memory and today’s societal issues."}
             </p>
+            <Link
+              href="/artistes"
+              className="mt-10 inline-block border border-tx px-6 py-3 text-sm font-medium transition-colors hover:bg-tx hover:text-pl"
+            >
+              {fr ? "Découvrir tous les artistes" : "Discover all artists"}
+            </Link>
           </div>
           <ul
             aria-label={fr ? "Disciplines" : "Disciplines"}
