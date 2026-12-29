@@ -2,8 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { Artwork, Artist, ArtworkStatus, ArtworkType } from "@/types/artemis";
-import { formatPrice } from "@/lib/utils";
+import { Artwork, Artist, ArtworkType } from "@/types/artemis";
 import { uploadImage, measureImageDimensions } from "@/lib/image-upload";
 import { slugify } from "@/lib/slugify";
 import { Plus, Edit2, Trash2, CheckCircle2, Upload, AlertCircle, X, Search } from "lucide-react";
@@ -34,8 +33,6 @@ export function ArtworksManager({ initialArtworks, artists }: ArtworksManagerPro
     mediumFr: "Technique mixte sur toile",
     mediumEn: "Mixed media on canvas",
     dimensions: "60 × 50 cm",
-    price: 400000,
-    status: "disponible" as ArtworkStatus,
     type: "peinture" as ArtworkType,
     image: "",
     aspectRatio: 1.0,
@@ -56,8 +53,6 @@ export function ArtworksManager({ initialArtworks, artists }: ArtworksManagerPro
       mediumFr: "Technique mixte sur toile",
       mediumEn: "Mixed media on canvas",
       dimensions: "60 × 50 cm",
-      price: 400000,
-      status: "disponible",
       type: "peinture",
       image: "",
       aspectRatio: 1.0,
@@ -78,8 +73,6 @@ export function ArtworksManager({ initialArtworks, artists }: ArtworksManagerPro
       mediumFr: artwork.medium.fr,
       mediumEn: artwork.medium.en,
       dimensions: artwork.dimensions,
-      price: artwork.price,
-      status: artwork.status,
       type: artwork.type,
       image: artwork.image,
       aspectRatio: artwork.aspectRatio || 1.0,
@@ -124,28 +117,6 @@ export function ArtworksManager({ initialArtworks, artists }: ArtworksManagerPro
     }
   };
 
-  const handleStatusChange = async (id: string, newStatus: ArtworkStatus) => {
-    try {
-      const res = await fetch("/api/artworks", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id, status: newStatus }),
-      });
-
-      if (res.ok) {
-        setArtworks((prev) =>
-          prev.map((w) => (w.id === id ? { ...w, status: newStatus } : w))
-        );
-      } else {
-        const json = await res.json().catch(() => null);
-        alert(json?.error || "Erreur lors du changement de statut");
-      }
-    } catch (err) {
-      console.error(err);
-      alert("Erreur lors du changement de statut");
-    }
-  };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.titleFr || !formData.artistId) {
@@ -167,8 +138,6 @@ export function ArtworksManager({ initialArtworks, artists }: ArtworksManagerPro
         year: Number(formData.year) || new Date().getFullYear(),
         medium: { fr: formData.mediumFr, en: formData.mediumEn || formData.mediumFr },
         dimensions: formData.dimensions,
-        price: Number(formData.price),
-        status: formData.status,
         type: formData.type,
         image: formData.image,
         aspectRatio: formData.aspectRatio,
@@ -252,7 +221,7 @@ export function ArtworksManager({ initialArtworks, artists }: ArtworksManagerPro
             Tableaux & Œuvres
           </h1>
           <p className="text-zinc-400 text-sm mt-1">
-            Gérez l'ensemble des toiles exposées, leurs prix et leurs statuts.
+            Gérez l'ensemble des toiles exposées à la galerie.
           </p>
         </div>
 
@@ -303,8 +272,6 @@ export function ArtworksManager({ initialArtworks, artists }: ArtworksManagerPro
                 <th className="py-4 px-6">Œuvre</th>
                 <th className="py-4 px-6">Artiste</th>
                 <th className="py-4 px-6">Format & Tech.</th>
-                <th className="py-4 px-6">Prix</th>
-                <th className="py-4 px-6">Statut Vente</th>
                 <th className="py-4 px-6 text-right">Actions</th>
               </tr>
             </thead>
@@ -344,31 +311,6 @@ export function ArtworksManager({ initialArtworks, artists }: ArtworksManagerPro
                     <td className="py-4 px-6 text-xs text-zinc-400">
                       <div>{work.dimensions}</div>
                       <div>{work.medium.fr}</div>
-                    </td>
-
-                    <td className="py-4 px-6 font-bold text-white">
-                      {formatPrice(work.price)}
-                    </td>
-
-                    <td className="py-4 px-6">
-                      <div className="flex items-center gap-1.5">
-                        <select
-                          value={work.status}
-                          onChange={(e) =>
-                            handleStatusChange(work.id, e.target.value as ArtworkStatus)
-                          }
-                          className={`text-xs font-semibold px-2 py-1 rounded border focus:outline-none cursor-pointer ${work.status === "disponible"
-                            ? "bg-emerald-950/60 border-emerald-800 text-emerald-400"
-                            : work.status === "reserve"
-                              ? "bg-amber-950/60 border-amber-800 text-amber-400"
-                              : "bg-zinc-800 border-zinc-700 text-zinc-400"
-                            }`}
-                        >
-                          <option value="disponible">Disponible</option>
-                          <option value="reserve">Réservée</option>
-                          <option value="vendu">Vendue</option>
-                        </select>
-                      </div>
                     </td>
 
                     <td className="py-4 px-6 text-right">
@@ -484,8 +426,8 @@ export function ArtworksManager({ initialArtworks, artists }: ArtworksManagerPro
                 </div>
               </div>
 
-              {/* Dimensions, Price & Year */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {/* Dimensions & Year */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs uppercase tracking-wider text-zinc-400 mb-1.5 font-semibold">
                     Dimensions *
@@ -495,20 +437,6 @@ export function ArtworksManager({ initialArtworks, artists }: ArtworksManagerPro
                     value={formData.dimensions}
                     onChange={(e) => setFormData({ ...formData, dimensions: e.target.value })}
                     placeholder="ex. 60 × 56 cm"
-                    className="w-full bg-zinc-800 border border-zinc-700 px-3.5 py-2.5 rounded text-white focus:outline-none focus:border-or"
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs uppercase tracking-wider text-zinc-400 mb-1.5 font-semibold">
-                    Prix (FCFA) *
-                  </label>
-                  <input
-                    type="number"
-                    value={formData.price}
-                    onChange={(e) => setFormData({ ...formData, price: Number(e.target.value) })}
-                    placeholder="450000"
                     className="w-full bg-zinc-800 border border-zinc-700 px-3.5 py-2.5 rounded text-white focus:outline-none focus:border-or"
                     required
                   />
@@ -531,8 +459,8 @@ export function ArtworksManager({ initialArtworks, artists }: ArtworksManagerPro
                 </div>
               </div>
 
-              {/* Medium & Status */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {/* Medium */}
+              <div>
                 <div>
                   <label className="block text-xs uppercase tracking-wider text-zinc-400 mb-1.5 font-semibold">
                     Technique / Médium
@@ -544,23 +472,6 @@ export function ArtworksManager({ initialArtworks, artists }: ArtworksManagerPro
                     placeholder="Technique mixte sur toile"
                     className="w-full bg-zinc-800 border border-zinc-700 px-3.5 py-2.5 rounded text-white focus:outline-none focus:border-or"
                   />
-                </div>
-
-                <div>
-                  <label className="block text-xs uppercase tracking-wider text-zinc-400 mb-1.5 font-semibold">
-                    Statut commercial
-                  </label>
-                  <select
-                    value={formData.status}
-                    onChange={(e) =>
-                      setFormData({ ...formData, status: e.target.value as ArtworkStatus })
-                    }
-                    className="w-full bg-zinc-800 border border-zinc-700 px-3.5 py-2.5 rounded text-white focus:outline-none focus:border-or"
-                  >
-                    <option value="disponible">Disponible</option>
-                    <option value="reserve">Réservée</option>
-                    <option value="vendu">Vendue</option>
-                  </select>
                 </div>
               </div>
 

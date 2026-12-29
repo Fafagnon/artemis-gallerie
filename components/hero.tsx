@@ -10,10 +10,10 @@ import { useLanguage } from "@/context/language-context";
  * fill a wide screen without cropping half of it. Two files:
  * - hero-galerie.jpg, the original photo, shown whole and
  *   uncropped on phone (object-contain on the dark background);
- * - hero-galerie-large.jpg, the same photo extended to 16:9
- *   by mirroring its edges with a darkening fade, original
- *   pixels untouched in the centre, shown full bleed on
- *   desktop (object-cover).
+ * - hero-galerie-large.jpg, the 16:9 landscape version, shown
+ *   full bleed on desktop (object-cover).
+ * The title is static, bottom left: a small gold eyebrow and
+ * the gallery name in large Archivo.
  */
 export function Hero() {
   const { t } = useLanguage();
@@ -27,12 +27,12 @@ export function Hero() {
           alt="La Galerie Artemis de nuit"
           fill
           priority
-          className="object-contain"
+          className="object-contain object-top"
           sizes="100vw"
         />
       </div>
 
-      {/* Desktop: 16:9 extended photo, full bleed */}
+      {/* Desktop: 16:9 landscape photo, full bleed */}
       <div className="relative hidden h-full w-full md:block">
         <Image
           src="/hero-galerie-large.jpg"
@@ -45,24 +45,18 @@ export function Hero() {
       </div>
 
       {/* Gradient Overlay */}
-      <div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-black/30 via-transparent to-black/50 z-20" />
+      <div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-black/40 via-transparent to-black/60 z-20" />
 
-      {/* Ticker Marquee */}
-      <div
-        className="absolute left-0 right-0 z-30 pointer-events-none select-none overflow-hidden whitespace-nowrap font-archivo font-extrabold text-[clamp(2.4rem,7.5vw,8rem)] leading-none text-white/95"
-        style={{ bottom: "10%" }}
-        aria-hidden="true"
-      >
-        <div className="animate-ticker flex items-center">
-          {Array.from({ length: 4 }).map((_, i) => (
-            <div key={i} className="flex items-center shrink-0">
-              <span className="tracking-tight">{t("headLine")}</span>
-              <i className="inline-block w-[0.8em] h-[0.08em] mx-[0.45em] bg-gradient-to-r from-or to-or2 rounded-full" />
-              <span className="tracking-tight">Artemis Galerie</span>
-              <i className="inline-block w-[0.8em] h-[0.08em] mx-[0.45em] bg-gradient-to-r from-or to-or2 rounded-full" />
-            </div>
-          ))}
-        </div>
+      {/* Static title, bottom left */}
+      <div className="absolute z-30 left-[var(--m)] bottom-[6%] md:bottom-[9%] pointer-events-none select-none [text-shadow:0_2px_24px_rgba(0,0,0,0.55)]">
+        <p className="font-archivo font-bold uppercase tracking-[0.35em] text-or2 text-[clamp(0.7rem,1.4vw,1rem)] mb-3 md:mb-4">
+          {t("heroEyebrow")}
+        </p>
+        <h1 className="font-archivo font-extrabold uppercase tracking-tight leading-[0.95] text-white text-[clamp(2.6rem,7vw,6.5rem)]">
+          Artemis
+          <br />
+          Galerie
+        </h1>
       </div>
     </section>
   );

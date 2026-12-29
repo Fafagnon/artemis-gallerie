@@ -1,6 +1,7 @@
 import { getArtworks, getArtists, getGalleryConfig } from "@/lib/db";
 import { Navigation } from "@/components/navigation";
 import { Hero } from "@/components/hero";
+import { PresentationSection } from "@/components/presentation-section";
 import { ArtistsSpotlight } from "@/components/artists-spotlight";
 import { CollectionWall } from "@/components/collection-wall";
 import { VisitSection } from "@/components/visit-section";
@@ -19,6 +20,7 @@ export default async function HomePage() {
     <main className="min-h-screen">
       <Navigation variant="transparent" />
       <Hero />
+      <PresentationSection />
       <ArtistsSpotlight artists={artists} artworks={artworks} />
       <CollectionWall initialArtworks={artworks} artists={artists} />
       <VisitSection config={galleryConfig} />

@@ -151,6 +151,15 @@ export function Navigation({ variant = "transparent" }: NavigationProps) {
           </li>
           <li>
             <Link
+              href="/#galerie"
+              onClick={() => setIsOpen(false)}
+              className="font-archivo font-extrabold text-[clamp(2.5rem,7vw,5.5rem)] leading-none hover:text-or2 transition-colors block"
+            >
+              {t("gallery")}
+            </Link>
+          </li>
+          <li>
+            <Link
               href="/#collection"
               onClick={() => setIsOpen(false)}
               className="font-archivo font-extrabold text-[clamp(2.5rem,7vw,5.5rem)] leading-none hover:text-or2 transition-colors block"

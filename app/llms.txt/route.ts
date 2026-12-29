@@ -30,9 +30,8 @@ export async function GET(): Promise<Response> {
     const namesById = new Map(artists.map((a) => [a.id, a.name]));
     for (const work of artworks) {
       const artistName = namesById.get(work.artistId) ?? GALLERY.name;
-      const sold = work.status === "vendu" ? " (vendue)" : "";
       lines.push(
-        `- [${work.title.fr} – ${artistName}](${BASE_URL}/oeuvres/${work.slug || work.id}) : ${work.medium.fr}, ${work.year}, ${work.price.toLocaleString("fr-FR")} FCFA${sold}`
+        `- [${work.title.fr} – ${artistName}](${BASE_URL}/oeuvres/${work.slug || work.id}) : ${work.medium.fr}, ${work.year}`
       );
     }
   } catch (error) {

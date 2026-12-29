@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Artwork, Artist } from "@/types/artemis";
 import { useLanguage } from "@/context/language-context";
-import { formatPrice, getStatusBadge, getWhatsAppInquiryUrl } from "@/lib/utils";
+import { getWhatsAppInquiryUrl } from "@/lib/utils";
 import { Lightbox } from "@/components/lightbox";
 import { Share2, ArrowLeft, ArrowRight, Check, Maximize2 } from "lucide-react";
 
@@ -41,9 +41,6 @@ export function ArtworkDetailClient({
 
   const allImages = [artwork.image, ...(artwork.detailImages || [])];
   const activeImageIndex = allImages.indexOf(selectedImage);
-
-  const badge = getStatusBadge(artwork.status, lang);
-  const isSold = artwork.status === "vendu";
 
   const currentUrl = typeof window !== "undefined" ? window.location.href : "";
   const waUrl = getWhatsAppInquiryUrl(galleryPhone, title, artistName, currentUrl, lang);
@@ -163,19 +160,6 @@ export function ArtworkDetailClient({
               </div>
             </div>
 
-            {/* Price & Status */}
-            <div className="flex items-center gap-4 py-4 border-y border-pl text-2xl font-semibold">
-              <span className={isSold ? "line-through text-gr" : "text-tx"}>
-                {formatPrice(artwork.price, lang)}
-              </span>
-              <span
-                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase ${badge.pillClass}`}
-              >
-                <span className={`w-2 h-2 rounded-full ${badge.dotColor}`} />
-                <span>{badge.label}</span>
-              </span>
-            </div>
-
             {/* Description */}
             {description && (
               <p className="font-newsreader text-lg leading-relaxed text-tx/85 italic">
@@ -185,23 +169,14 @@ export function ArtworkDetailClient({
 
             {/* Action buttons */}
             <div className="space-y-4 pt-2">
-              {isSold ? (
-                <Link
-                  href="/#collection"
-                  className="w-full text-center block py-4 px-6 border-2 border-tx font-semibold text-sm hover:bg-tx hover:text-wall transition-colors"
-                >
-                  {t("viewAvailable")}
-                </Link>
-              ) : (
-                <a
-                  href={waUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full text-center block py-4 px-6 bg-tx text-wall font-semibold text-sm hover:bg-or hover:text-black transition-colors"
-                >
-                  {t("inquireWhatsApp")}
-                </a>
-              )}
+              <a
+                href={waUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full text-center block py-4 px-6 bg-tx text-wall font-semibold text-sm hover:bg-or hover:text-black transition-colors"
+              >
+                {t("inquireWhatsApp")}
+              </a>
 
               <div className="flex items-center justify-between text-xs text-gr pt-2">
                 <button
@@ -254,9 +229,6 @@ export function ArtworkDetailClient({
                   <h3 className="font-newsreader italic text-lg text-tx group-hover:underline decoration-or decoration-2">
                     {work.title[lang]}
                   </h3>
-                  <p className="text-xs text-gr mt-1">
-                    {formatPrice(work.price, lang)}
-                  </p>
                 </Link>
               ))}
             </div>
@@ -295,30 +267,19 @@ export function ArtworkDetailClient({
 
       {/* Mobile Sticky Action Bar */}
       <div className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-wall border-t border-pl px-5 py-3.5 flex items-center justify-between gap-4 shadow-lg">
-        <div>
-          <p className="text-xs text-gr">{badge.label}</p>
-          <p className="text-base font-bold text-tx">
-            {formatPrice(artwork.price, lang)}
-          </p>
+        <div className="min-w-0">
+          <p className="text-xs uppercase font-semibold text-gr truncate">{artistName}</p>
+          <p className="font-newsreader italic text-base text-tx truncate">{title}</p>
         </div>
-        <div>
-          {isSold ? (
-            <Link
-              href="/#collection"
-              className="px-5 py-2.5 border border-tx font-semibold text-xs inline-block"
-            >
-              {t("viewAvailable")}
-            </Link>
-          ) : (
-            <a
-              href={waUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-5 py-2.5 bg-tx text-wall font-semibold text-xs inline-block hover:bg-or hover:text-black transition-colors"
-            >
-              {t("inquireWhatsApp")}
-            </a>
-          )}
+        <div className="shrink-0">
+          <a
+            href={waUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-5 py-2.5 bg-tx text-wall font-semibold text-xs inline-block hover:bg-or hover:text-black transition-colors"
+          >
+            {t("inquireWhatsApp")}
+          </a>
         </div>
       </div>
 
