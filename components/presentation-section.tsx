@@ -38,7 +38,7 @@ export function PresentationSection() {
               </p>
               <Link
                 href="/artistes"
-                className="mt-10 inline-block border border-tx px-6 py-3 text-sm font-medium transition-colors hover:bg-tx hover:text-wall"
+                className="mt-10 inline-block bg-tx px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-wall transition-colors hover:bg-or hover:text-black"
               >
                 {fr ? "Découvrir tous les artistes" : "Discover all artists"}
               </Link>
@@ -71,7 +71,7 @@ export function PresentationSection() {
             </p>
             <Link
               href="/artistes"
-              className="mt-10 inline-block border border-tx px-6 py-3 text-sm font-medium transition-colors hover:bg-tx hover:text-pl"
+              className="mt-10 inline-block bg-tx px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-wall transition-colors hover:bg-or hover:text-black"
             >
               {fr ? "Découvrir tous les artistes" : "Discover all artists"}
             </Link>
