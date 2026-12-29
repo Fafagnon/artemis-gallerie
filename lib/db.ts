@@ -172,7 +172,6 @@ function mapArtworkRow(row: any): Artwork {
         en: row.description_en || row.description_fr,
       }
       : undefined,
-    featuredInHero: row.featured_in_hero ?? false,
     order: row.display_order ?? 1,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
@@ -432,7 +431,6 @@ export async function createArtwork(
         aspect_ratio: newArtwork.aspectRatio,
         description_fr: newArtwork.description?.fr,
         description_en: newArtwork.description?.en,
-        featured_in_hero: newArtwork.featuredInHero,
         display_order: newArtwork.order ?? 1,
       })
       .select()
@@ -482,7 +480,6 @@ export async function updateArtwork(
     if (data.aspectRatio !== undefined) payload.aspect_ratio = data.aspectRatio;
     if (data.description?.fr !== undefined) payload.description_fr = data.description.fr;
     if (data.description?.en !== undefined) payload.description_en = data.description.en;
-    if (data.featuredInHero !== undefined) payload.featured_in_hero = data.featuredInHero;
     if (data.order !== undefined) payload.display_order = data.order;
 
     const { data: supaData, error } = await supabase

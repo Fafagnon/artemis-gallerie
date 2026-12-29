@@ -20,13 +20,10 @@ function hexToBytes(hex: string): Uint8Array {
 /**
  * Returns the configured admin password or secret key.
  * Can be configured via ADMIN_PASSWORD or ADMIN_SECRET_KEY in environment variables.
+ * No default value: without configuration the back-office stays locked.
  */
 export function getAdminSecret(): string {
-  return (
-    process.env.ADMIN_PASSWORD ||
-    process.env.ADMIN_SECRET_KEY ||
-    "artemis2026"
-  );
+  return process.env.ADMIN_PASSWORD || process.env.ADMIN_SECRET_KEY || "";
 }
 
 /**
@@ -69,7 +66,7 @@ export async function verifySessionToken(
   secret: string,
   maxAgeMs: number = SESSION_MAX_AGE_MS
 ): Promise<boolean> {
-  if (!token || typeof token !== "string") return false;
+  if (!token || typeof token !== "string" || !secret) return false;
 
   const parts = token.split(".");
   if (parts.length !== 2) return false;

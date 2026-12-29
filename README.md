@@ -1,94 +1,93 @@
-# 🎨 Artemis Galerie — Art Contemporain (Next.js 15)
+# Artemis Galerie
 
-Site officiel et plateforme de gestion d'art contemporain pour la **Galerie Artémis** (Forever, Rue de Kpendjal, Lomé, Togo).
+Site vitrine et back-office de la **Galerie Artemis**, espace dédié à la création contemporaine africaine, situé dans le quartier de Forever à Lomé (Togo).
 
-Projet migré et développé sous **Next.js 15 (App Router)**, **React 19**, **TypeScript** et **Tailwind CSS**, respectant scrupuleusement la charte graphique muséale (*Archivo* & *Newsreader*, palette blanc/or/noir galerie, micro-interactions haute fidélité) et intégrant un **Back-Office d'administration** complet.
+Production : https://www.gallerie-artemis.com
 
----
+## Le site
 
-## 🌟 Fonctionnalités
+- Page d'accueil : photo de la galerie en plein écran, sections « Qui sommes-nous ? » et « Notre vision », artistes à la une, collection complète avec filtres par discipline et par artiste (8 œuvres par page), informations de visite.
+- Pages artistes : répertoire et profil de chaque artiste avec ses œuvres.
+- Pages œuvres : photo en grand avec visionneuse plein écran, cartel (artiste, titre, technique, dimensions), description, bouton de contact WhatsApp pré-rempli, partage du lien, œuvres du même artiste, navigation œuvre précédente / suivante.
+- Bilingue français / anglais, bascule instantanée sans rechargement.
+- Référencement : titres et descriptions uniques par page, sitemap, robots.txt, données structurées, fichier `llms.txt` pour les assistants IA.
+- Aucun prix et aucun statut de vente ne sont affichés : les demandes passent par WhatsApp.
 
-### 🏛️ Expérience Publique (Front-Office)
-* **Hero Immersif & Marquee Ticker** : Bannière sticky de 180svh avec fondu enchaîné des toiles à la une, ruban typographique rotatif en continu (*« L’ART CONTEMPORAIN, DE PRÈS — Artemis Galerie »*) et lien direct vers l'œuvre active.
-* **Intégration Pro des Artistes** :
-  * **Section Vedette sur l'accueil** : Cartes avec citations curatoriales, techniques et aperçu visuel des œuvres.
-  * **Page Répertoire Artistes (`/artistes`)** : Index muséal complet de tous les artistes de la galerie.
-  * **Profil Dédié Artiste (`/artistes/[slug]`)** : Démarche artistique, biographie bilingue, et corpus exhaustif des œuvres exposées.
-* **Catalogue & Mur Asymétrique (`/#collection`)** :
-  * Double système de filtrage en temps réel : par **Discipline** (*Peinture, Dessin, Sculpture, Sérigraphie, Varia*) et par **Artiste** (*LAKA, AGBELESSESSI Dela, etc.*).
-  * Affichage asymétrique façon vernissage avec calcul automatique du ratio d'aspect.
-  * Effet d'atténuation lumineuse au survol (*hover dimming*) mettant en valeur l'œuvre active.
-* **Fiche d'Œuvre Haute Résolution (`/oeuvres/[id]`)** :
-  * Cartel d'acquisition sticky sur grand écran (Titre en italique *Newsreader*, dimensions, technique, prix en FCFA, statut).
-  * **Visionneuse plein écran (Lightbox)** avec zoom x2 haute définition et navigation clavier.
-  * Bouton direct de commande/réservation via **WhatsApp** pré-rempli (`+228 70 21 11 11`).
-  * Partage natif via Web Share API ou copie de lien en un clic.
-  * Recommandations intelligentes (*« Du même artiste »* ou *« Autres œuvres »*).
-  * Barre d'action fixe sur mobile pour faciliter l'achat.
-* **Visite & Contact (`/#visite`)** : Horaires de la galerie à Lomé, carte Google Maps interactive, contact téléphonique direct et réseaux sociaux (Instagram, Facebook, TikTok).
-* **Bilinguisme Natif (FR / EN)** : Commutateur instantané sans rechargement de page.
+## Le back-office
 
----
+Accessible sur `/admin`, protégé par mot de passe :
 
-### ⚙️ Back-Office (Espace d'Administration `/admin`)
-Accédez à `/admin` pour gérer l'ensemble de la galerie sans toucher au code :
-* **Tableau de Bord de Synthèse** :
-  * Nombre total d'œuvres et d'artistes exposés.
-  * Répartition des statuts : *Disponibles* 🟢, *Réservées* 🟡, *Vendues* ⚪.
-  * Valeur financière totale du catalogue en FCFA.
-* **Gestion des Tableaux (`/admin/oeuvres`)** :
-  * Liste tabulaire avec recherche par titre/format et filtre par artiste.
-  * **Changement de statut en 1 clic** directement depuis le tableau.
-  * Formulaire d'ajout / modification :
-    * Sélection de l'artiste dans un menu déroulant.
-    * Titres et descriptions bilingues (FR / EN).
-    * Format / dimensions (ex. `60 × 56 cm`), prix en FCFA, technique, année.
-    * Téléversement direct d'images (*upload* local) ou saisie d'URL.
-    * Coche pour définir si l'œuvre s'affiche dans le Hero en page d'accueil.
-  * Suppression sécurisée avec confirmation.
-* **Gestion des Artistes (`/admin/artistes`)** :
-  * Fiches artistes avec aperçu du nombre d'œuvres rattachées.
-  * Création / édition d'artiste : Nom, nationalité, ville, année de naissance, citation/démarche, biographie bilingue, photo.
+- Tableau de bord : nombre d'œuvres et d'artistes, derniers tableaux répertoriés.
+- Œuvres : ajout, modification, suppression, recherche et filtre par artiste. Titres et descriptions bilingues, technique, dimensions, année, photo téléversée directement (les grandes photos sont compressées automatiquement dans le navigateur avant l'envoi).
+- Artistes : ajout, modification, suppression, biographie bilingue, photo.
+- Messages : demandes reçues via le formulaire de contact.
+- Sécurité : changement du mot de passe administrateur.
 
----
+## Stack technique
 
-## 📁 Artistes & Tableaux Intégrés au Démarrage
+- Next.js 15 (App Router), React 19, TypeScript
+- Tailwind CSS, polices Archivo et Newsreader
+- Supabase (PostgreSQL + stockage des images) en production
+- Hébergement Vercel
 
-### 1. **LAKA** (Togo)
-* *Terre Féconde* — 60 × 56 cm — 450 000 FCFA *(Disponible • À la une)*
-* *Tendresse expansive (2)* — 100 × 100 cm — 450 000 FCFA *(Disponible • À la une)*
-* *Tendresse expansive (1)* — 60 × 60 cm — 450 000 FCFA *(Disponible)*
-* *Transmission de la connaissance (2)* — 53 × 55 cm — 400 000 FCFA *(Disponible)*
-* *Transmission de la connaissance (1)* — 53 × 50 cm — 400 000 FCFA *(Disponible)*
+## Démarrage en local
 
-### 2. **AGBELESSESSI Dela** (Togo)
-* *Portrait 2019* — 86 × 63 cm — 150 000 FCFA *(Disponible • À la une)*
-* *Chiffres et lettres (Harmonie)* — 85.5 × 62.5 cm — 150 000 FCFA *(Disponible)*
+Prérequis : Node.js 18 ou plus, npm.
 
----
-
-## 🚀 Lancement Rapide
-
-### Prérequis
-* Node.js 18+ (testé avec Node v24)
-* npm
-
-### Installation & Démarrage
 ```bash
-# Lancer le serveur de développement
+npm install
+cp .env.local.example .env.local   # puis remplir les valeurs
 npm run dev
-
-# Ouvrir dans votre navigateur
-# Site public : http://localhost:3000
-# Back-Office : http://localhost:3000/admin
 ```
 
----
+Le site est alors sur http://localhost:3000 et le back-office sur http://localhost:3000/admin.
 
-## 🗄️ Base de données & Évolution Supabase
+Sans variables Supabase, le site fonctionne avec les données de démonstration de `data/artemis-data.json`. En production, les données vivent dans Supabase.
 
-* **Mode Autonome (Actuel - Prêt à l'emploi)** :
-  Toutes les données sont stockées et synchronisées dans `data/artemis-data.json` via des routes API et le module `lib/db.ts`. Vous n'avez besoin d'aucun compte externe pour travailler immédiatement en local.
-* **Mode Cloud (Optionnel - Supabase)** :
-  Le fichier `supabase-schema.sql` contient la structure PostgreSQL complète avec Row Level Security (RLS) et politiques d'accès pour basculer facilement sur Supabase lors d'une mise en production sur Vercel.
+Autres commandes :
 
+```bash
+npm run build       # build de production
+npm run start       # serveur de production
+npm run typecheck   # vérification TypeScript
+```
+
+## Variables d'environnement
+
+À définir dans `.env.local` en local, et dans les réglages du projet Vercel en production. Voir `.env.local.example`.
+
+| Variable | Rôle |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | URL du projet Supabase |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Clé publique (anon) du projet Supabase |
+| `ADMIN_PASSWORD` | Mot de passe du back-office, obligatoire : sans elle, le back-office reste verrouillé, il n'y a aucun mot de passe par défaut dans le code. Une fois le mot de passe changé depuis le back-office, seul le nouveau mot de passe est accepté. |
+
+## Structure du projet
+
+```
+app/            Pages et routes API (accueil, artistes, œuvres, admin, sitemap, llms.txt)
+components/     Composants d'interface (hero, présentation, collection, navigation, pied de page...)
+context/        Bascule de langue FR / EN
+lib/            Accès aux données, authentification admin, envoi d'images, SEO
+types/          Types partagés (artiste, œuvre)
+data/           Données de démonstration locales
+public/         Images du site (photo du hero en deux formats, logo, œuvres de démonstration)
+supabase-schema.sql   Schéma complet de la base de données
+middleware.ts   Protection des routes /admin et des écritures API
+```
+
+## Base de données
+
+Le schéma complet est dans `supabase-schema.sql` : tables `artists`, `artworks`, `admin_settings`, `contact_messages`, avec les politiques d'accès. Pour recréer la base sur un nouveau projet Supabase, exécuter ce fichier dans l'éditeur SQL de Supabase, créer un bucket de stockage public nommé `artworks` pour les photos téléversées, puis renseigner les variables d'environnement.
+
+Note : les colonnes `price`, `status` et `featured_in_hero` de la table `artworks` sont conservées mais dormantes. Le site ne les affiche ni ne les gère plus ; elles peuvent être réactivées ou supprimées plus tard sans impact sur le reste.
+
+## Déploiement
+
+Le site est déployé sur Vercel depuis la branche `main` du dépôt GitHub : chaque fusion sur `main` déclenche un redéploiement automatique. Les variables d'environnement de production se règlent dans Vercel, onglet Settings puis Environment Variables, pour les environnements Production et Preview.
+
+## Points d'attention pour la maintenance
+
+- Photo du hero : deux fichiers dans `public/`, `hero-galerie.jpg` (format vertical, téléphones) et `hero-galerie-large.jpg` (format paysage 16:9, écrans d'ordinateur). Pour changer la photo, remplacer les deux fichiers en gardant ces noms et ces formats.
+- Mot de passe admin : le définir via `ADMIN_PASSWORD` sur Vercel, puis le changer depuis le back-office (section Sécurité) lors de la remise du site.
+- Images des œuvres : téléversées depuis le back-office vers le bucket Supabase `artworks`. Les photos de plus de 4 Mo sont compressées automatiquement avant l'envoi.
